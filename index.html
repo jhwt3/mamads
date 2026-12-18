@@ -85,9 +85,7 @@ fbq('track', 'ViewContent', {content_name: 'Holiday Simmering Potpourri', value:
       document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 ' + line; });
       document.querySelector('header').textContent = top;
     };
-    if (now < Date.parse('2026-12-21T00:00:00-05:00')) {
-      set('Order by Sun 12/20 and your order can still arrive by Christmas. Ships next business day.', 'Order by Sun 12/20 and it can still arrive by Christmas');
-    } else if (now < Date.parse('2026-12-23T14:00:00-05:00')) {
+    if (now < Date.parse('2026-12-23T14:00:00-05:00')) {
       set('Your order can still arrive by Christmas. Order by 2pm ET on 12/23 and we ship it the same day by overnight mail.', 'Your order can still arrive by Christmas: we ship overnight');
     } else if (now < Date.parse('2026-12-24T00:00:00-05:00')) {
       set('Order now and it ships before Christmas. If it arrives late, you get a printable gift card for under the tree.', 'Order now and it ships before Christmas');
