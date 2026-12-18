@@ -83,6 +83,10 @@ fbq('track', 'ViewContent', {content_name: 'Holiday Simmering Potpourri', value:
   if (Date.now() < Date.parse('2026-12-21T00:00:00-05:00')) {
     document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 Order by Sun 12/20 and your order can still arrive by Christmas. Ships next business day.'; });
     document.querySelector('header').textContent = 'Order by Sun 12/20 and it can still arrive by Christmas';
+  } else if (Date.now() < Date.parse('2026-12-24T00:00:00-05:00')) {
+    // Dec 21-23: next-business-day shipping still leaves before Christmas; arrival may not.
+    document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 Order before 12/24 and it ships before Christmas. If it arrives late, you get a printable gift card for under the tree.'; });
+    document.querySelector('header').textContent = 'Order before 12/24 and it ships before Christmas';
   }
   document.querySelectorAll('a.buy').forEach(function (a) {
     if (window.MAMADS_ME) a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=trey-test';
