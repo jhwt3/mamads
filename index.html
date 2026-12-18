@@ -79,6 +79,11 @@ fbq('track', 'ViewContent', {content_name: 'Holiday Simmering Potpourri', value:
   // Pre-sort by the ad's offer (?offer=3pack puts the 3-pack first; default shows the 1 bag first)
   var q = new URLSearchParams(location.search);
   if (q.get('offer') !== '3pack') { var m = document.querySelector('main'); m.insertBefore(document.getElementById('one'), document.getElementById('three')); }
+  // Christmas line: only while next-business-day shipping can still make it (orders through Sun Dec 20, ET).
+  if (Date.now() < Date.parse('2026-12-21T00:00:00-05:00')) {
+    document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 Order by Sun 12/20 and your order can still arrive by Christmas. Ships next business day.'; });
+    document.querySelector('header').textContent = 'Order by Sun 12/20 and it can still arrive by Christmas';
+  }
   document.querySelectorAll('a.buy').forEach(function (a) {
     if (window.MAMADS_ME) a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=trey-test';
     a.addEventListener('click', function () {
