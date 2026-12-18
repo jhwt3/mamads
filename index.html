@@ -79,15 +79,20 @@ fbq('track', 'ViewContent', {content_name: 'Holiday Simmering Potpourri', value:
   // Pre-sort by the ad's offer (?offer=3pack puts the 3-pack first; default shows the 1 bag first)
   var q = new URLSearchParams(location.search);
   if (q.get('offer') !== '3pack') { var m = document.querySelector('main'); m.insertBefore(document.getElementById('one'), document.getElementById('three')); }
-  // Christmas line: only while next-business-day shipping can still make it (orders through Sun Dec 20, ET).
-  if (Date.now() < Date.parse('2026-12-21T00:00:00-05:00')) {
-    document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 Order by Sun 12/20 and your order can still arrive by Christmas. Ships next business day.'; });
-    document.querySelector('header').textContent = 'Order by Sun 12/20 and it can still arrive by Christmas';
-  } else if (Date.now() < Date.parse('2026-12-24T00:00:00-05:00')) {
-    // Dec 21-23: next-business-day shipping still leaves before Christmas; arrival may not.
-    document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 Order before 12/24 and it ships before Christmas. If it arrives late, you get a printable gift card for under the tree.'; });
-    document.querySelector('header').textContent = 'Order before 12/24 and it ships before Christmas';
-  }
+  // Christmas lines by date (ET). Dec 21-23: owner ships same day by USPS Priority Mail Express (overnight).
+  (function () {
+    var now = Date.now(), set = function (line, top) {
+      document.querySelectorAll('.xmas').forEach(function (p) { p.textContent = '🎄 ' + line; });
+      document.querySelector('header').textContent = top;
+    };
+    if (now < Date.parse('2026-12-21T00:00:00-05:00')) {
+      set('Order by Sun 12/20 and your order can still arrive by Christmas. Ships next business day.', 'Order by Sun 12/20 and it can still arrive by Christmas');
+    } else if (now < Date.parse('2026-12-23T14:00:00-05:00')) {
+      set('Your order can still arrive by Christmas. Order by 2pm ET on 12/23 and we ship it the same day by overnight mail.', 'Your order can still arrive by Christmas: we ship overnight');
+    } else if (now < Date.parse('2026-12-24T00:00:00-05:00')) {
+      set('Order now and it ships before Christmas. If it arrives late, you get a printable gift card for under the tree.', 'Order now and it ships before Christmas');
+    }
+  })();
   document.querySelectorAll('a.buy').forEach(function (a) {
     if (window.MAMADS_ME) a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=trey-test';
     a.addEventListener('click', function () {
