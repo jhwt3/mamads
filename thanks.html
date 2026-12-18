@@ -6,6 +6,10 @@
 <title>Thank you! · Mama D's</title>
 <meta name="robots" content="noindex">
 <script>
+// Owner's own devices: open any page once with ?me=1 and this browser stops sending pixel events and tags checkouts.
+(function(){try{if(/[?&]me=1(&|$)/.test(location.search))localStorage.setItem('mamads_me','1');if(localStorage.getItem('mamads_me')==='1'){window.MAMADS_ME=true;window.fbq=function(){};}}catch(e){}})();
+</script>
+<script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1325281936449062');
 fbq('track', 'PageView');
