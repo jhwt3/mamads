@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you! · Mama D's</title>
+<meta name="robots" content="noindex">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1325281936449062');
+fbq('track', 'PageView');
+(function () {
+  // Stripe redirects here with ?offer=1bag|3pack&session_id=... ; fire Purchase once per checkout session
+  var q = new URLSearchParams(location.search);
+  var offer = q.get('offer') === '3pack' ? '3pack' : '1bag';
+  var value = offer === '3pack' ? 29.95 : 15.94;
+  var sid = q.get('session_id') || '';
+  var key = 'purchase_' + sid;
+  if (!sid || !localStorage.getItem(key)) {
+    fbq('track', 'Purchase', {content_name: offer, value: value, currency: 'USD'}, sid ? {eventID: sid} : {});
+    if (sid) localStorage.setItem(key, '1');
+  }
+})();
+</script>
+<style>
+  body { margin:0; font-family: Georgia, serif; background:#fbf6ee; color:#2b2118; text-align:center; }
+  main { max-width:520px; margin:0 auto; padding:60px 20px; }
+  h1 { font-size:30px; margin:0 0 12px; }
+  p { font: 17px/1.5 -apple-system, system-ui, sans-serif; color:#5a4a3c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Thank you! 🎄</h1>
+  <p>Your order is in. It ships the next business day, and you'll get a receipt by email.</p>
+  <p>Merry Christmas from Mama D's.</p>
+</main>
+</body>
+</html>
