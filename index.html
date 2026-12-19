@@ -97,6 +97,12 @@ fbq('track', 'ViewContent', {content_name: 'Holiday Simmering Potpourri', value:
       fbq('track', 'InitiateCheckout', {content_name: a.dataset.offer, value: parseFloat(a.dataset.value), currency: 'USD'});
     });
   });
+  // Ad-click visitors (fbclid or utm_content in the URL) tag their checkouts client_reference_id=ad-<letter>, so the tally counts only those.
+  (function () { try {
+    if (q.get('fbclid') || q.get('utm_content')) localStorage.setItem('adsrc', 'ad-' + ((q.get('utm_content') || 'x').replace(/[^A-Za-z0-9]/g, '').slice(0, 8) || 'x'));
+    var src = localStorage.getItem('adsrc');
+    if (src && !window.MAMADS_ME) document.querySelectorAll('a.buy').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + src; });
+  } catch (e) {} })();
 </script>
 </body>
 </html>
